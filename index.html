@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Connections - Салон связи нового поколения</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --secondary: #00D9FF;
+            --accent: #FF3D71;
+            --dark: #0A0E27;
+            --dark-light: #1A1F3A;
+            --gray: #8892B0;
+            --light: #E6F1FF;
+            --white: #FFFFFF;
+            --gradient-1: linear-gradient(135deg, #0066FF 0%, #00D9FF 100%);
+            --gradient-2: linear-gradient(135deg, #FF3D71 0%, #FF9500 100%);
+            --gradient-3: linear-gradient(135deg, #0A0E27 0%, #1A1F3A 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Footer shimmer title */
+        .footer-shimmer-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(270deg, #0066FF, #00D9FF, #FF3D71, #FF9500, #00D9FF, #0066FF);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer-logo 5s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        /* Product Tabs */
+        .product-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            border: 2px solid rgba(255,255,255,0.1);
+            background: transparent;
+            color: var(--gray);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-1);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.4);
+        }
+
+        /* Product image overrides - cleaned */
+
+        /* Product card hidden by filter */
+        .product-card.hidden {
+            display: none;
+        }
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-gradient::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-gradient::after {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            bottom: -300px;
+            left: -300px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(50px, -50px) rotate(120deg); }
+            66% { transform: translate(-30px, 30px) rotate(240deg); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(10, 14, 39, 0.95);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @keyframes shimmer-logo {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes shimmer-icon {
+            0%   { background-position: 0% 50%; filter: drop-shadow(0 0 6px rgba(0,217,255,0.6)); }
+            25%  { background-position: 50% 100%; filter: drop-shadow(0 0 10px rgba(0,102,255,0.8)); }
+            50%  { background-position: 100% 50%; filter: drop-shadow(0 0 8px rgba(255,61,113,0.6)); }
+            75%  { background-position: 50% 0%; filter: drop-shadow(0 0 12px rgba(0,217,255,0.7)); }
+            100% { background-position: 0% 50%; filter: drop-shadow(0 0 6px rgba(0,217,255,0.6)); }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(270deg, #0066FF, #00D9FF, #FF3D71, #FF9500, #00D9FF, #0066FF);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            animation: shimmer-logo 5s ease-in-out infinite;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(270deg, #0066FF, #00D9FF, #FF3D71, #FF9500, #00D9FF, #0066FF);
+            background-size: 400% 400%;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            -webkit-text-fill-color: white;
+            animation: shimmer-icon 5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn {
+            padding: 0.8rem 1.8rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: slideInLeft 1s ease;
+        }
+
+        .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            animation: slideInLeft 1s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: slideInLeft 1s ease 0.4s backwards;
+        }
+
+        .btn-primary {
+            padding: 1.1rem 2.5rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.5);
+        }
+
+        .btn-secondary {
+            padding: 1.1rem 2.5rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            border-radius: 14px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 102, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: slideInRight 1s ease;
+        }
+
+        .phone-mockup {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .phone-frame {
+            background: var(--gradient-3);
+            border-radius: 40px;
+            padding: 1.5rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .phone-screen {
+            background: var(--dark-light);
+            border-radius: 30px;
+            overflow: hidden;
+            aspect-ratio: 9/19;
+        }
+
+        .screen-content {
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 0.9; }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--dark-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 102, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.2);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 6rem 2rem;
+            background: var(--dark-light);
+        }
+
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(0, 102, 255, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #0d1235 0%, #1a2050 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            font-size: 0;
+        }
+
+        .product-image svg {
+            width: auto;
+            height: 175px;
+            transition: transform 0.4s ease;
+            filter: drop-shadow(0 10px 30px rgba(0,102,255,0.35));
+        }
+
+        .product-card:hover .product-image svg {
+            transform: translateY(-6px) scale(1.05);
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 55px;
+            background: linear-gradient(to top, rgba(10,14,39,0.55), transparent);
+            pointer-events: none;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .product-info {
+            padding: 1.8rem;
+        }
+
+        .product-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--gradient-2);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .buy-btn {
+            padding: 0.7rem 1.5rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.4);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--dark-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .service-card:hover {
+            transform: translateX(10px);
+            border-color: rgba(0, 102, 255, 0.3);
+        }
+
+        .service-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .service-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--gray);
+        }
+
+        .service-list li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Tariffs Section */
+        .tariffs {
+            padding: 6rem 2rem;
+            background: var(--dark-light);
+        }
+
+        .tariffs-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tariffs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tariff-card {
+            background: var(--dark);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 28px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .tariff-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .tariff-card.popular::before {
+            content: 'Популярный';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 1.5rem;
+            background: var(--gradient-2);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .tariff-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 25px 70px rgba(0, 102, 255, 0.3);
+        }
+
+        .tariff-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .tariff-desc {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .tariff-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tariff-period {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .tariff-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .tariff-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .tariff-features li::before {
+            content: '●';
+            color: var(--secondary);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .select-tariff {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .select-tariff:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.5);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: var(--dark-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: rgba(0, 102, 255, 0.3);
+            transform: translateX(10px);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-text p {
+            color: var(--gray);
+        }
+
+        .info-text a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .info-text a:hover {
+            color: var(--primary);
+        }
+
+        .contact-form {
+            background: var(--dark-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-light);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--gradient-1);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-visual {
+                margin-top: 3rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .tariffs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tariff-card.popular {
+                transform: scale(1);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Animations on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#" class="logo">
+                <div class="logo-icon">CC</div>
+                City Connections
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Преимущества</a></li>
+                <li><a href="#products">Товары</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#tariffs">Тарифы</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <a href="#contact" class="cta-btn">Связаться</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Связь нового<br>
+                    <span class="gradient-text">поколения</span>
+                </h1>
+                <p>Современные решения для цифровой коммуникации. Смартфоны, тарифы, аксессуары и профессиональный сервис в одном месте.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn-primary">Каталог товаров</a>
+                    <a href="#tariffs" class="btn-secondary">Выбрать тариф</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <div class="screen-content">
+                                <div class="app-card" style="animation-delay: 0s;">
+                                    <h4 style="margin-bottom: 0.5rem;">5G Скорость</h4>
+                                    <p style="color: var(--gray); font-size: 0.9rem;">До 2 Гбит/с</p>
+                                </div>
+                                <div class="app-card" style="animation-delay: 0.5s;">
+                                    <h4 style="margin-bottom: 0.5rem;">Безлимит</h4>
+                                    <p style="color: var(--gray); font-size: 0.9rem;">Звонки и интернет</p>
+                                </div>
+                                <div class="app-card" style="animation-delay: 1s;">
+                                    <h4 style="margin-bottom: 0.5rem;">Премиум поддержка</h4>
+                                    <p style="color: var(--gray); font-size: 0.9rem;">24/7 помощь</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Почему <span class="gradient-text">City Connections?</span></h2>
+        <p class="section-subtitle">Мы предлагаем больше, чем просто связь</p>
+        
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📱</div>
+                <h3>Широкий ассортимент</h3>
+                <p>Более 500 моделей смартфонов от ведущих производителей. От бюджетных до флагманских устройств.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">⚡</div>
+                <h3>5G подключение</h3>
+                <p>Самые быстрые тарифы с поддержкой 5G технологий. Скорость до 2 Гбит/с для ваших задач.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🛡️</div>
+                <h3>Гарантия качества</h3>
+                <p>Официальная гарантия на всю технику. Быстрый ремонт и обслуживание в собственном сервисном центре.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">💎</div>
+                <h3>Премиум сервис</h3>
+                <p>Индивидуальный подход к каждому клиенту. Помощь в настройке и консультации от экспертов.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🎁</div>
+                <h3>Бонусная программа</h3>
+                <p>Накопительные скидки и эксклюзивные предложения для постоянных клиентов.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🚀</div>
+                <h3>Быстрая доставка</h3>
+                <p>Доставка по городу в течение 2 часов. По России - 1-3 дня. Бесплатно от 15 000 ₽.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="products-container">
+            <h2 class="section-title">Популярные <span class="gradient-text">товары</span></h2>
+            <p class="section-subtitle">Новинки 2025 — флагманы, часы, наушники</p>
+
+            <div class="product-tabs">
+                <button class="tab-btn active" data-cat="all">Все</button>
+                <button class="tab-btn" data-cat="phones">Смартфоны</button>
+                <button class="tab-btn" data-cat="watches">Часы</button>
+                <button class="tab-btn" data-cat="audio">Наушники</button>
+            </div>
+
+            <div class="products-grid">
+
+                <!-- iPhone 16 Pro Max -->
+                <div class="product-card fade-in" data-cat="phones">
+                    <div class="product-image" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
+                        <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="ipg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#3a3a3c"/>
+                                    <stop offset="100%" style="stop-color:#1c1c1e"/>
+                                </linearGradient>
+                                <linearGradient id="scr1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#1a1a2e"/>
+                                    <stop offset="100%" style="stop-color:#0d0d1a"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- body -->
+                            <rect x="10" y="5" width="80" height="190" rx="18" ry="18" fill="url(#ipg1)"/>
+                            <!-- screen bezel -->
+                            <rect x="14" y="9" width="72" height="182" rx="15" ry="15" fill="#111"/>
+                            <!-- screen -->
+                            <rect x="15" y="10" width="70" height="180" rx="14" ry="14" fill="url(#scr1)"/>
+                            <!-- dynamic island -->
+                            <rect x="35" y="17" width="30" height="9" rx="4.5" fill="#000"/>
+                            <!-- screen content glow -->
+                            <circle cx="50" cy="100" r="28" fill="none" stroke="#0066FF" stroke-width="0.5" opacity="0.4"/>
+                            <circle cx="50" cy="100" r="18" fill="rgba(0,102,255,0.15)"/>
+                            <text x="50" y="104" text-anchor="middle" font-size="14" fill="#fff" font-family="sans-serif" opacity="0.9">16 Pro</text>
+                            <!-- side buttons -->
+                            <rect x="7" y="55" width="3" height="18" rx="1.5" fill="#555"/>
+                            <rect x="7" y="78" width="3" height="28" rx="1.5" fill="#555"/>
+                            <rect x="90" y="65" width="3" height="28" rx="1.5" fill="#555"/>
+                            <!-- camera island -->
+                            <rect x="25" y="22" width="26" height="26" rx="8" fill="#2c2c2e"/>
+                            <circle cx="31" cy="28" r="5" fill="#111"/>
+                            <circle cx="31" cy="28" r="3" fill="#222"/>
+                            <circle cx="31" cy="28" r="1.5" fill="#444"/>
+                            <circle cx="43" cy="28" r="5" fill="#111"/>
+                            <circle cx="43" cy="28" r="3" fill="#222"/>
+                            <circle cx="43" cy="28" r="1.5" fill="#444"/>
+                            <circle cx="31" cy="40" r="5" fill="#111"/>
+                            <circle cx="31" cy="40" r="3" fill="#222"/>
+                            <circle cx="31" cy="40" r="1.5" fill="#444"/>
+                            <circle cx="43" cy="40" r="4" fill="#1a1a1a"/>
+                            <circle cx="43" cy="40" r="2.5" fill="#333"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge">ХИТ</span>
+                        <h3 class="product-name">iPhone 16 Pro Max</h3>
+                        <p class="product-desc">512GB · Titanium Black · A18 Pro · Camera Control</p>
+                        <div class="product-price">
+                            <span class="price">159 990 ₽</span>
+                            <button class="buy-btn">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- iPhone 16 -->
+                <div class="product-card fade-in" data-cat="phones">
+                    <div class="product-image" style="background:linear-gradient(135deg,#0d1b3e,#1a3a6e);">
+                        <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="ipg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#3d6cba"/>
+                                    <stop offset="100%" style="stop-color:#1a3a7a"/>
+                                </linearGradient>
+                                <linearGradient id="scr2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#0a1628"/>
+                                    <stop offset="100%" style="stop-color:#050d1a"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="10" y="5" width="80" height="190" rx="18" ry="18" fill="url(#ipg2)"/>
+                            <rect x="14" y="9" width="72" height="182" rx="15" ry="15" fill="#0a0f1e"/>
+                            <rect x="15" y="10" width="70" height="180" rx="14" ry="14" fill="url(#scr2)"/>
+                            <rect x="35" y="17" width="30" height="9" rx="4.5" fill="#000"/>
+                            <circle cx="50" cy="100" r="22" fill="rgba(61,108,186,0.2)"/>
+                            <text x="50" y="104" text-anchor="middle" font-size="13" fill="#fff" font-family="sans-serif" opacity="0.9">iPhone 16</text>
+                            <rect x="7" y="55" width="3" height="18" rx="1.5" fill="#4a7acc"/>
+                            <rect x="7" y="78" width="3" height="28" rx="1.5" fill="#4a7acc"/>
+                            <rect x="90" y="65" width="3" height="28" rx="1.5" fill="#4a7acc"/>
+                            <!-- dual camera -->
+                            <rect x="28" y="22" width="22" height="22" rx="7" fill="#1a2a4a"/>
+                            <circle cx="34" cy="28" r="5" fill="#0a1020"/>
+                            <circle cx="34" cy="28" r="3" fill="#111"/>
+                            <circle cx="34" cy="28" r="1.5" fill="#333"/>
+                            <circle cx="44" cy="28" r="5" fill="#0a1020"/>
+                            <circle cx="44" cy="28" r="3" fill="#111"/>
+                            <circle cx="44" cy="28" r="1.5" fill="#333"/>
+                            <circle cx="34" cy="38" r="5" fill="#0a1020"/>
+                            <circle cx="34" cy="38" r="3" fill="#111"/>
+                            <circle cx="34" cy="38" r="1.5" fill="#333"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge" style="background:var(--gradient-1);">НОВИНКА</span>
+                        <h3 class="product-name">iPhone 16</h3>
+                        <p class="product-desc">256GB · Ultramarine · A18 · Dynamic Island</p>
+                        <div class="product-price">
+                            <span class="price">89 990 ₽</span>
+                            <button class="buy-btn">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Samsung Galaxy S25 Ultra -->
+                <div class="product-card fade-in" data-cat="phones">
+                    <div class="product-image" style="background:linear-gradient(135deg,#0a0a0a,#1a1a2a);">
+                        <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="sg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#2a2a2a"/>
+                                    <stop offset="100%" style="stop-color:#0f0f0f"/>
+                                </linearGradient>
+                                <linearGradient id="ss1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#0a0a14"/>
+                                    <stop offset="100%" style="stop-color:#050508"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- flat edge Samsung design -->
+                            <rect x="12" y="4" width="76" height="192" rx="10" ry="10" fill="url(#sg1)"/>
+                            <rect x="15" y="7" width="70" height="186" rx="8" ry="8" fill="#080808"/>
+                            <rect x="16" y="8" width="68" height="184" rx="7" ry="7" fill="url(#ss1)"/>
+                            <!-- punch-hole -->
+                            <circle cx="50" cy="20" r="4" fill="#000"/>
+                            <circle cx="50" cy="20" r="2.5" fill="#111"/>
+                            <!-- screen content -->
+                            <circle cx="50" cy="105" r="22" fill="rgba(108,99,255,0.1)"/>
+                            <text x="50" y="100" text-anchor="middle" font-size="8" fill="#aaa" font-family="sans-serif">Galaxy</text>
+                            <text x="50" y="112" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">S25 Ultra</text>
+                            <!-- side buttons -->
+                            <rect x="88" y="60" width="3" height="20" rx="1.5" fill="#333"/>
+                            <rect x="88" y="85" width="3" height="30" rx="1.5" fill="#333"/>
+                            <!-- S Pen slot -->
+                            <rect x="12" y="175" width="3" height="18" rx="1.5" fill="#444"/>
+                            <!-- quad camera -->
+                            <rect x="58" y="12" width="22" height="60" rx="6" fill="#111"/>
+                            <circle cx="69" cy="25" r="6" fill="#0a0a0a"/>
+                            <circle cx="69" cy="25" r="4" fill="#151515"/>
+                            <circle cx="69" cy="25" r="2" fill="#222"/>
+                            <circle cx="69" cy="40" r="6" fill="#0a0a0a"/>
+                            <circle cx="69" cy="40" r="4" fill="#151515"/>
+                            <circle cx="69" cy="40" r="2" fill="#222"/>
+                            <circle cx="69" cy="55" r="5" fill="#0a0a0a"/>
+                            <circle cx="69" cy="55" r="3" fill="#151515"/>
+                            <circle cx="69" cy="63" r="3" fill="#0a0a0a"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge" style="background:var(--gradient-1);">НОВИНКА</span>
+                        <h3 class="product-name">Samsung Galaxy S25 Ultra</h3>
+                        <p class="product-desc">1TB · Titanium Black · Snapdragon 8 Elite · S Pen</p>
+                        <div class="product-price">
+                            <span class="price">149 990 ₽</span>
+                            <button class="buy-btn">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Samsung Galaxy S25+ -->
+                <div class="product-card fade-in" data-cat="phones">
+                    <div class="product-image" style="background:linear-gradient(135deg,#0a1520,#0d2535);">
+                        <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="sg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#1a4a6e"/>
+                                    <stop offset="100%" style="stop-color:#0a2540"/>
+                                </linearGradient>
+                                <linearGradient id="ss2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#050e18"/>
+                                    <stop offset="100%" style="stop-color:#020810"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="12" y="4" width="76" height="192" rx="10" ry="10" fill="url(#sg2)"/>
+                            <rect x="15" y="7" width="70" height="186" rx="8" ry="8" fill="#050e18"/>
+                            <rect x="16" y="8" width="68" height="184" rx="7" ry="7" fill="url(#ss2)"/>
+                            <circle cx="50" cy="20" r="4" fill="#020810"/>
+                            <circle cx="50" cy="20" r="2.5" fill="#0a1a28"/>
+                            <circle cx="50" cy="105" r="22" fill="rgba(0,180,255,0.08)"/>
+                            <text x="50" y="100" text-anchor="middle" font-size="8" fill="#5599cc" font-family="sans-serif">Galaxy</text>
+                            <text x="50" y="112" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">S25+</text>
+                            <rect x="88" y="60" width="3" height="20" rx="1.5" fill="#1a4a6e"/>
+                            <rect x="88" y="85" width="3" height="30" rx="1.5" fill="#1a4a6e"/>
+                            <!-- triple camera -->
+                            <rect x="20" y="12" width="26" height="42" rx="7" fill="#030a12"/>
+                            <circle cx="33" cy="24" r="6" fill="#050e18"/>
+                            <circle cx="33" cy="24" r="4" fill="#0a1a2a"/>
+                            <circle cx="33" cy="24" r="2" fill="#1a3a5a"/>
+                            <circle cx="33" cy="38" r="6" fill="#050e18"/>
+                            <circle cx="33" cy="38" r="4" fill="#0a1a2a"/>
+                            <circle cx="33" cy="38" r="2" fill="#1a3a5a"/>
+                            <circle cx="33" cy="50" r="4" fill="#050e18"/>
+                            <circle cx="33" cy="50" r="2.5" fill="#0a1a2a"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge" style="background:linear-gradient(135deg,#6c63ff,#00D9FF);">ТОП</span>
+                        <h3 class="product-name">Samsung Galaxy S25+</h3>
+                        <p class="product-desc">512GB · Icy Blue · Snapdragon 8 Elite · Galaxy AI</p>
+                        <div class="product-price">
+                            <span class="price">109 990 ₽</span>
+                            <button class="buy-btn">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apple Watch Ultra 2 -->
+                <div class="product-card fade-in" data-cat="watches">
+                    <div class="product-image" style="background:linear-gradient(135deg,#1a1a1a,#2a2420);">
+                        <svg viewBox="0 0 130 160" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="wg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#b0b8c0"/>
+                                    <stop offset="100%" style="stop-color:#7a8490"/>
+                                </linearGradient>
+                                <linearGradient id="ws1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#0a1428"/>
+                                    <stop offset="100%" style="stop-color:#050a14"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- strap top -->
+                            <rect x="46" y="2" width="38" height="35" rx="5" fill="#f4a432" opacity="0.9"/>
+                            <!-- strap bottom -->
+                            <rect x="46" y="123" width="38" height="35" rx="5" fill="#f4a432" opacity="0.9"/>
+                            <!-- case -->
+                            <rect x="22" y="32" width="86" height="96" rx="22" fill="url(#wg1)"/>
+                            <!-- bezel highlight -->
+                            <rect x="25" y="35" width="80" height="90" rx="20" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                            <!-- screen -->
+                            <rect x="27" y="37" width="76" height="86" rx="18" fill="url(#ws1)"/>
+                            <!-- watch face -->
+                            <circle cx="65" cy="80" r="32" fill="none" stroke="rgba(0,150,255,0.2)" stroke-width="0.5"/>
+                            <!-- time text -->
+                            <text x="65" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="sans-serif">9:41</text>
+                            <text x="65" y="85" text-anchor="middle" font-size="7" fill="#aaa" font-family="sans-serif">THU 12 FEB</text>
+                            <!-- compass ring indicator -->
+                            <circle cx="65" cy="80" r="28" fill="none" stroke="#ff6b00" stroke-width="1.5" stroke-dasharray="4 3"/>
+                            <!-- crown button -->
+                            <rect x="106" y="62" width="8" height="22" rx="4" fill="#999"/>
+                            <!-- action button -->
+                            <rect x="16" y="62" width="7" height="14" rx="3.5" fill="#ff6b00"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge" style="background:var(--gradient-1);">ТОП</span>
+                        <h3 class="product-name">Apple Watch Ultra 2</h3>
+                        <p class="product-desc">Titanium · GPS+LTE · Ocean Band · 60ч автономность</p>
+                        <div class="product-price">
+                            <span class="price">99 990 ₽</span>
+                            <button class="buy-btn">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apple Watch Series 10 -->
+                <div class="product-card fade-in" data-cat="watches">
+                    <div class="product-image" style="background:linear-gradient(135deg,#0d1a0d,#0a2010);">
+                        <svg viewBox="0 0 130 160" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="wg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#d0d8e0"/>
+                                    <stop offset="100%" style="stop-color:#a0aab8"/>
+                                </linearGradient>
+                                <linearGradient id="ws2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#050e08"/>
+                                    <stop offset="100%" style="stop-color:#020508"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="48" y="2" width="34" height="35" rx="5" fill="#2a6e3a" opacity="0.95"/>
+                            <rect x="48" y="123" width="34" height="35" rx="5" fill="#2a6e3a" opacity="0.95"/>
+                            <!-- thinner case - Series 10 is thinnest -->
+                            <rect x="18" y="32" width="94" height="96" rx="26" fill="url(#wg2)"/>
+                            <rect x="21" y="35" width="88" height="90" rx="24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+                            <rect x="22" y="36" width="86" height="88" rx="23" fill="url(#ws2)"/>
+                            <text x="65" y="73" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff" font-family="sans-serif">9:41</text>
+                            <text x="65" y="85" text-anchor="middle" font-size="6.5" fill="#aaa" font-family="sans-serif">THU 12 FEB</text>
+                            <!-- fitness ring -->
+                            <circle cx="65" cy="97" r="9" fill="none" stroke="#ff2d55" stroke-width="2.5" stroke-dasharray="40 16"/>
+                            <circle cx="65" cy="97" r="6" fill="none" stroke="#30d158" stroke-width="2" stroke-dasharray="32 6"/>
+                            <circle cx="65" cy="97" r="3.5" fill="none" stroke="#0a84ff" stroke-width="1.8" stroke-dasharray="20 3"/>
+                            <rect x="108" y="64" width="7" height="20" rx="3.5" fill="#bbb"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge" style="background:var(--gradient-1);">НОВИНКА</span>
+                        <h3 class="product-name">Apple Watch Series 10</h3>
+                        <p class="product-desc">Aluminium · GPS · Sport Band · Самый тонкий</p>
+                        <div class="product-price">
+                            <span class="price">49 990 ₽</span>
+                            <button class="buy-btn">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Samsung Galaxy Watch 7 -->
+                <div class="product-card fade-in" data-cat="watches">
+                    <div class="product-image" style="background:linear-gradient(135deg,#0a1a10,#0d2a15);">
+                        <svg viewBox="0 0 130 160" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="wg3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#3a5a3e"/>
+                                    <stop offset="100%" style="stop-color:#1a3a1e"/>
+                                </linearGradient>
+                                <linearGradient id="ws3" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#030a04"/>
+                                    <stop offset="100%" style="stop-color:#020608"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="50" y="2" width="30" height="35" rx="5" fill="#1a4a20" opacity="0.95"/>
+                            <rect x="50" y="123" width="30" height="35" rx="5" fill="#1a4a20" opacity="0.95"/>
+                            <!-- round Samsung watch -->
+                            <circle cx="65" cy="80" r="48" fill="url(#wg3)"/>
+                            <circle cx="65" cy="80" r="45" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                            <circle cx="65" cy="80" r="43" fill="url(#ws3)"/>
+                            <!-- tick marks -->
+                            <circle cx="65" cy="38" r="2" fill="#3a6a40"/>
+                            <circle cx="65" cy="122" r="2" fill="#3a6a40"/>
+                            <circle cx="107" cy="80" r="2" fill="#3a6a40"/>
+                            <circle cx="23" cy="80" r="2" fill="#3a6a40"/>
+                            <!-- time -->
+                            <text x="65" y="74" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff" font-family="sans-serif">9:41</text>
+                            <text x="65" y="86" text-anchor="middle" font-size="6" fill="#4a9a50" font-family="sans-serif">Galaxy Watch 7</text>
+                            <!-- health circle -->
+                            <circle cx="65" cy="80" r="34" fill="none" stroke="#30d158" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+                            <!-- crown -->
+                            <circle cx="112" cy="72" r="5" fill="#2a4a2e"/>
+                            <circle cx="112" cy="88" r="4" fill="#2a4a2e"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge" style="background:linear-gradient(135deg,#6c63ff,#00D9FF);">НОВИНКА</span>
+                        <h3 class="product-name">Samsung Galaxy Watch 7</h3>
+                        <p class="product-desc">44mm · Green · BioActive Sensor · Galaxy AI Coach</p>
+                        <div class="product-price">
+                            <span class="price">39 990 ₽</span>
+                            <button class="buy-btn">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AirPods Pro 2 -->
+                <div class="product-card fade-in" data-cat="audio">
+                    <div class="product-image" style="background:linear-gradient(135deg,#1a1a1a,#2a2a2a);">
+                        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="apg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#f5f5f7"/>
+                                    <stop offset="100%" style="stop-color:#d0d0d5"/>
+                                </linearGradient>
+                                <linearGradient id="case1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#e8e8ec"/>
+                                    <stop offset="100%" style="stop-color:#c8c8d0"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Case open -->
+                            <rect x="40" y="80" width="80" height="65" rx="16" fill="url(#case1)"/>
+                            <rect x="42" y="82" width="76" height="52" rx="14" fill="#111" opacity="0.9"/>
+                            <!-- left AirPod -->
+                            <ellipse cx="58" cy="55" rx="14" ry="16" fill="url(#apg1)"/>
+                            <rect x="52" y="63" width="4" height="22" rx="2" fill="url(#apg1)"/>
+                            <rect x="52" y="80" width="4" height="3" rx="1.5" fill="#ccc"/>
+                            <ellipse cx="58" cy="50" rx="7" ry="8" fill="rgba(0,0,0,0.05)"/>
+                            <!-- right AirPod -->
+                            <ellipse cx="102" cy="55" rx="14" ry="16" fill="url(#apg1)"/>
+                            <rect x="104" y="63" width="4" height="22" rx="2" fill="url(#apg1)"/>
+                            <rect x="104" y="80" width="4" height="3" rx="1.5" fill="#ccc"/>
+                            <ellipse cx="102" cy="50" rx="7" ry="8" fill="rgba(0,0,0,0.05)"/>
+                            <!-- USB-C port on case -->
+                            <rect x="72" y="142" width="16" height="4" rx="2" fill="#aaa"/>
+                            <!-- LED -->
+                            <circle cx="80" cy="138" r="2" fill="#ff9500" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge">СКИДКА</span>
+                        <h3 class="product-name">AirPods Pro 2</h3>
+                        <p class="product-desc">USB-C · Adaptive Audio · ANC · Найти в ушах</p>
+                        <div class="product-price">
+                            <span class="price">24 990 ₽</span>
+                            <button class="buy-btn">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Samsung Galaxy Buds 3 Pro -->
+                <div class="product-card fade-in" data-cat="audio">
+                    <div class="product-image" style="background:linear-gradient(135deg,#0a0a1a,#1a1a2e);">
+                        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="sbg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#f0f0f5"/>
+                                    <stop offset="100%" style="stop-color:#d5d5e0"/>
+                                </linearGradient>
+                                <linearGradient id="scase1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#e5e5ee"/>
+                                    <stop offset="100%" style="stop-color:#c5c5d5"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- oval case open -->
+                            <ellipse cx="80" cy="115" rx="44" ry="35" fill="url(#scase1)"/>
+                            <ellipse cx="80" cy="112" rx="40" ry="28" fill="#0a0a18"/>
+                            <!-- left bud - bean/wing shape -->
+                            <ellipse cx="52" cy="58" rx="16" ry="18" fill="url(#sbg1)"/>
+                            <path d="M44 65 Q40 72 42 80 Q46 84 52 82 Q56 78 54 70Z" fill="url(#sbg1)"/>
+                            <ellipse cx="52" cy="53" rx="8" ry="9" fill="rgba(0,0,0,0.06)"/>
+                            <circle cx="49" cy="58" r="3" fill="rgba(0,0,0,0.1)"/>
+                            <!-- right bud -->
+                            <ellipse cx="108" cy="58" rx="16" ry="18" fill="url(#sbg1)"/>
+                            <path d="M116 65 Q120 72 118 80 Q114 84 108 82 Q104 78 106 70Z" fill="url(#sbg1)"/>
+                            <ellipse cx="108" cy="53" rx="8" ry="9" fill="rgba(0,0,0,0.06)"/>
+                            <circle cx="111" cy="58" r="3" fill="rgba(0,0,0,0.1)"/>
+                            <!-- USB-C on case -->
+                            <rect x="70" y="146" width="20" height="4" rx="2" fill="#aaa"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge" style="background:linear-gradient(135deg,#6c63ff,#00D9FF);">НОВИНКА</span>
+                        <h3 class="product-name">Samsung Galaxy Buds 3 Pro</h3>
+                        <p class="product-desc">White · ANC · 360 Audio · IP57 · 37ч батарея</p>
+                        <div class="product-price">
+                            <span class="price">19 990 ₽</span>
+                            <button class="buy-btn">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Наши <span class="gradient-text">услуги</span></h2>
+        <p class="section-subtitle">Полный спектр решений для вашего комфорта</p>
+        
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-number">01</div>
+                <h3>Ремонт устройств</h3>
+                <p>Профессиональный ремонт смартфонов, планшетов и ноутбуков любой сложности</p>
+                <ul class="service-list">
+                    <li>Замена экранов и батарей</li>
+                    <li>Восстановление после воды</li>
+                    <li>Диагностика бесплатно</li>
+                    <li>Гарантия до 12 месяцев</li>
+                </ul>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-number">02</div>
+                <h3>Подключение тарифов</h3>
+                <p>Помощь в выборе и подключении оптимального тарифного плана</p>
+                <ul class="service-list">
+                    <li>Анализ ваших потребностей</li>
+                    <li>Сравнение операторов</li>
+                    <li>Перенос номера бесплатно</li>
+                    <li>Настройка интернета</li>
+                </ul>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-number">03</div>
+                <h3>Trade-In</h3>
+                <p>Обменяйте старый смартфон на новый с доплатой по выгодной цене</p>
+                <ul class="service-list">
+                    <li>Оценка за 5 минут</li>
+                    <li>Максимальная цена выкупа</li>
+                    <li>Прием любых брендов</li>
+                    <li>Моментальный расчет</li>
+                </ul>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-number">04</div>
+                <h3>Персональные консультации</h3>
+                <p>Индивидуальный подбор устройств и тарифов под ваши задачи</p>
+                <ul class="service-list">
+                    <li>Экспертные рекомендации</li>
+                    <li>Демонстрация устройств</li>
+                    <li>Помощь в настройке</li>
+                    <li>Обучение использованию</li>
+                </ul>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-number">05</div>
+                <h3>Корпоративные решения</h3>
+                <p>Специальные условия для бизнеса и организаций</p>
+                <ul class="service-list">
+                    <li>Оптовые цены</li>
+                    <li>Кредит для компаний</li>
+                    <li>Индивидуальный менеджер</li>
+                    <li>Постпродажное обслуживание</li>
+                </ul>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-number">06</div>
+                <h3>Защита устройств</h3>
+                <p>Полная защита вашего смартфона от любых повреждений</p>
+                <ul class="service-list">
+                    <li>Защитные стекла премиум</li>
+                    <li>Чехлы и бамперы</li>
+                    <li>Страхование устройства</li>
+                    <li>Нанопокрытие экрана</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tariffs Section -->
+    <section class="tariffs" id="tariffs">
+        <div class="tariffs-container">
+            <h2 class="section-title">Тарифные <span class="gradient-text">планы</span></h2>
+            <p class="section-subtitle">Выберите идеальный тариф для себя</p>
+            
+            <div class="tariffs-grid">
+                <div class="tariff-card fade-in">
+                    <h3 class="tariff-name">Стартовый</h3>
+                    <p class="tariff-desc">Для базовых потребностей</p>
+                    <div class="tariff-price">399 ₽</div>
+                    <p class="tariff-period">в месяц</p>
+                    <ul class="tariff-features">
+                        <li>10 ГБ интернета 4G/5G</li>
+                        <li>300 минут на любые номера</li>
+                        <li>100 SMS сообщений</li>
+                        <li>Мессенджеры безлимитно</li>
+                        <li>Роуминг по России</li>
+                    </ul>
+                    <button class="select-tariff">Подключить</button>
+                </div>
+
+                <div class="tariff-card popular fade-in">
+                    <h3 class="tariff-name">Премиум</h3>
+                    <p class="tariff-desc">Для активных пользователей</p>
+                    <div class="tariff-price">799 ₽</div>
+                    <p class="tariff-period">в месяц</p>
+                    <ul class="tariff-features">
+                        <li>50 ГБ интернета 4G/5G</li>
+                        <li>Безлимитные звонки</li>
+                        <li>Безлимитные SMS</li>
+                        <li>Соцсети без ограничений</li>
+                        <li>Музыка и видео в подарок</li>
+                        <li>Приоритетная поддержка 24/7</li>
+                    </ul>
+                    <button class="select-tariff">Подключить</button>
+                </div>
+
+                <div class="tariff-card fade-in">
+                    <h3 class="tariff-name">Безлимит Pro</h3>
+                    <p class="tariff-desc">Максимум возможностей</p>
+                    <div class="tariff-price">1 299 ₽</div>
+                    <p class="tariff-period">в месяц</p>
+                    <ul class="tariff-features">
+                        <li>Безлимитный интернет 5G</li>
+                        <li>Безлимитные звонки по всему миру</li>
+                        <li>Премиум подписки в подарок</li>
+                        <li>VIP поддержка персональный менеджер</li>
+                        <li>Международный роуминг включен</li>
+                        <li>Доступ к облачному хранилищу 1TB</li>
+                    </ul>
+                    <button class="select-tariff">Подключить</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Свяжитесь <span class="gradient-text">с нами</span></h2>
+        <p class="section-subtitle">Мы всегда рады помочь вам</p>
+        
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="info-card fade-in">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h3>Адрес</h3>
+                        <p>г. Москва, Тверская ул., д. 15<br>ТЦ "Галерея", 2 этаж</p>
+                    </div>
+                </div>
+
+                <div class="info-card fade-in">
+                    <div class="info-icon">📞</div>
+                    <div class="info-text">
+                        <h3>Телефон</h3>
+                        <p><a href="tel:+74951234567">+7 (495) 123-45-67</a><br>
+                        <a href="tel:88001234567">8 (800) 123-45-67</a> - бесплатно</p>
+                    </div>
+                </div>
+
+                <div class="info-card fade-in">
+                    <div class="info-icon">📧</div>
+                    <div class="info-text">
+                        <h3>Email</h3>
+                        <p><a href="mailto:info@cityconnections.ru">info@cityconnections.ru</a><br>
+                        <a href="mailto:support@cityconnections.ru">support@cityconnections.ru</a></p>
+                    </div>
+                </div>
+
+                <div class="info-card fade-in">
+                    <div class="info-icon">🕐</div>
+                    <div class="info-text">
+                        <h3>Режим работы</h3>
+                        <p>Пн-Вс: 10:00 - 22:00<br>Без выходных</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form fade-in">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" name="name" required placeholder="Иван Иванов">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" name="message" required placeholder="Расскажите, чем мы можем помочь..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3 class="footer-shimmer-title">City Connections</h3>
+                <p>Ваш надежный партнер в мире современных технологий и мобильной связи с 2015 года.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">💬</a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Компания</h4>
+                <ul>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Новости</a></li>
+                    <li><a href="#">Вакансии</a></li>
+                    <li><a href="#">Партнерам</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Покупателям</h4>
+                <ul>
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Гарантия и возврат</a></li>
+                    <li><a href="#">Trade-In</a></li>
+                    <li><a href="#">Кредит и рассрочка</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Сервисный центр</a></li>
+                    <li><a href="#">Контакты</a></li>
+                    <li><a href="#">Обратная связь</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 City Connections. Все права защищены. | <a href="#" style="color: var(--gray);">Политика конфиденциальности</a> | <a href="#" style="color: var(--gray);">Условия использования</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Fade in on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Спасибо за вашу заявку! Мы свяжемся с вами в ближайшее время.');
+                e.target.reset();
+            });
+        }
+
+        // Buy button interaction
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productName = this.closest('.product-card').querySelector('.product-name').textContent;
+                alert('Товар "' + productName + '" добавлен в корзину!');
+            });
+        });
+
+        // Tariff selection
+        document.querySelectorAll('.select-tariff').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tariffName = this.closest('.tariff-card').querySelector('.tariff-name').textContent;
+                const tariffPrice = this.closest('.tariff-card').querySelector('.tariff-price').textContent;
+                alert('Вы выбрали тариф "' + tariffName + '" (' + tariffPrice + '/мес). Наш менеджер свяжется с вами для оформления!');
+            });
+        });
+
+        // Phone number formatting
+        const phoneInput = document.getElementById('phone');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 0) {
+                    if (value[0] === '8') value = '7' + value.slice(1);
+                    if (value[0] !== '7') value = '7' + value;
+                }
+                let formatted = '+7';
+                if (value.length > 1) formatted += ' (' + value.substring(1, 4);
+                if (value.length >= 5) formatted += ') ' + value.substring(4, 7);
+                if (value.length >= 8) formatted += '-' + value.substring(7, 9);
+                if (value.length >= 10) formatted += '-' + value.substring(9, 11);
+                e.target.value = formatted;
+            });
+        }
+
+        // Product category tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const productCards = document.querySelectorAll('.product-card[data-cat]');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = btn.dataset.cat;
+                productCards.forEach(card => {
+                    if (cat === 'all' || card.dataset.cat === cat) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
